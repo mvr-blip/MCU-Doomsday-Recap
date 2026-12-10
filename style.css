@@ -1,0 +1,1353 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #090909;
+    color: #f5f1e9;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   2. COLOUR VARIABLES
+================================= */
+
+:root {
+    --background: #090909;
+    --card-background: #151515;
+
+    --gold: #d6ad60;
+    --gold-light: #f0d49b;
+
+    --red: #a52222;
+    --blue: #548fd0;
+    --purple: #a77bd3;
+
+    --text: #f5f1e9;
+    --muted: #aaa39a;
+
+    --border: rgba(214, 173, 96, 0.25);
+}
+
+
+/* =================================
+   3. NAVIGATION BAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(8, 8, 8, 0.96);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.theme-button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-button:hover {
+    background: var(--gold);
+    color: #090909;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   4. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(100, 22, 22, 0.32),
+            transparent 60%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #090909 55%,
+            #1a0a0a
+        );
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(214, 173, 96, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 75%,
+            rgba(165, 34, 34, 0.12),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.title-line {
+    width: 100px;
+    height: 3px;
+    background: var(--red);
+    margin: 30px auto;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto 35px;
+
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 30px;
+
+    background: var(--gold);
+    color: #090909;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s ease;
+}
+
+.primary-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+}
+
+.primary-button span {
+    font-size: 20px;
+}
+
+.hero-note {
+    margin-top: 45px;
+    color: #77716a;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* =================================
+   5. CHAPTER SECTION
+================================= */
+
+.chapters-section {
+    padding: 100px 8%;
+    background: #0d0d0d;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* =================================
+   6. CHAPTER GRID
+================================= */
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.chapter-card {
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    min-height: 290px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--card-background);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: var(--text);
+    text-decoration: none;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.chapter-card::before {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+    right: -70px;
+    bottom: -70px;
+
+    background: rgba(214, 173, 96, 0.07);
+    border-radius: 50%;
+
+    transition: transform 0.4s ease;
+}
+
+.chapter-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    background: linear-gradient(
+        145deg,
+        #211b13,
+        #151515
+    );
+    box-shadow: 0 12px 35px rgba(214, 173, 96, 0.10);
+}
+
+.chapter-card:hover::before {
+    transform: scale(2);
+}
+
+.chapter-number {
+    color: rgba(214, 173, 96, 0.5);
+    font-size: 45px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.chapter-content {
+    position: relative;
+    z-index: 1;
+}
+
+.chapter-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.chapter-card h3 {
+    font-size: 21px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.chapter-card .chapter-content > p:not(.chapter-label) {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.chapter-link {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.chapter-card:hover .chapter-link {
+    transform: translateX(6px);
+}
+
+.featured-card {
+    border-color: rgba(214, 173, 96, 0.45);
+    background: linear-gradient(145deg, #211b13, #151515);
+}
+
+.final-card {
+    background: linear-gradient(145deg, #250e0e, #151515);
+}
+
+
+/* =================================
+   7. ABOUT SECTION
+================================= */
+
+.about-section {
+    padding: 100px 8%;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(105, 22, 22, 0.18),
+            transparent 65%
+        ),
+        #090909;
+}
+
+.about-section h2 {
+    max-width: 750px;
+    margin: 0 auto 25px;
+
+    font-size: clamp(28px, 5vw, 43px);
+    line-height: 1.2;
+}
+
+.about-section > p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.final-question {
+    margin-top: 30px !important;
+    color: var(--gold) !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   8. FOOTER
+================================= */
+
+.footer {
+    padding: 30px 8%;
+    text-align: center;
+
+    background: #050505;
+    border-top: 1px solid var(--border);
+}
+
+.footer p:first-child {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer p:last-child {
+    margin-top: 7px;
+    color: #77716a;
+    font-size: 11px;
+}
+
+
+/* =================================
+   9. ALTERNATE THEME
+================================= */
+
+body.light-theme {
+    background: #eee9df;
+    color: #191919;
+
+    --background: #eee9df;
+    --card-background: #ffffff;
+    --text: #191919;
+    --muted: #625d56;
+    --border: rgba(130, 91, 35, 0.25);
+}
+
+body.light-theme .navbar,
+body.light-theme .footer {
+    background: #e5dece;
+}
+
+body.light-theme .hero,
+body.light-theme .about-section {
+    background: #e9e0d0;
+}
+
+body.light-theme .chapters-section {
+    background: #f4efe5;
+}
+
+body.light-theme .chapter-card {
+    background: #ffffff;
+    color: #191919;
+}
+
+body.light-theme .chapter-card:hover {
+    background: #f6eddd;
+}
+
+body.light-theme .featured-card {
+    background: #f0e4cc;
+}
+
+body.light-theme .final-card {
+    background: #f1dfd9;
+}
+
+
+/* =================================
+   10. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .chapter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        gap: 0;
+
+        background: #111111;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .theme-button {
+        margin-left: auto;
+        margin-right: 15px;
+        font-size: 11px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 80px 6%;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .chapters-section {
+        padding: 75px 6%;
+    }
+
+    .chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-card {
+        min-height: 260px;
+    }
+
+    .about-section {
+        padding: 75px 6%;
+    }
+
+}
+
+
+
+
+
+
+
+/* =================================
+   11. CHAPTER PAGE DESIGN
+================================= */
+
+.chapter-hero {
+    min-height: 390px;
+    padding: 90px 8% 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+    radial-gradient(
+        ellipse at 50% 40%,
+        rgba(120, 35, 35, 0.24),
+        transparent 55%
+    ),
+    radial-gradient(
+        ellipse at 15% 80%,
+        rgba(70, 75, 150, 0.12),
+        transparent 45%
+    ),
+    linear-gradient(
+        135deg,
+        #101010,
+        #090909 65%,
+        #160d0d
+    );
+}
+
+.chapter-hero h1 {
+    max-width: 950px;
+    margin: 0 auto;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: #f5f1e9;
+}
+
+.chapter-hero h1 span {
+    color: var(--gold);
+}
+
+/* Light theme chapter heading */
+
+body.light-theme .chapter-hero h1 {
+    color: #191919;
+}
+
+body.light-theme .chapter-hero h1 span {
+    color: #93651e;
+}
+
+.chapter-hero .chapter-intro {
+    max-width: 700px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.chapter-kicker {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 6%;
+    background: #111;
+    border-bottom: 1px solid var(--border);
+}
+
+.chapter-navigation a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.chapter-navigation a:hover {
+    color: var(--gold);
+    border-color: var(--border);
+}
+
+.chapter-body {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 75px 7%;
+}
+
+.story-section {
+    margin-bottom: 65px;
+    scroll-margin-top: 100px;
+}
+
+.story-section h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 15px;
+    line-height: 1.25;
+}
+
+.story-section > p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.story-section h3 {
+    color: var(--gold);
+    font-size: 18px;
+    margin: 25px 0 12px;
+}
+
+.story-list {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.story-list li {
+    margin-bottom: 12px;
+    padding-left: 5px;
+}
+
+.story-highlight {
+    margin: 25px 0;
+    padding: 24px 26px;
+    background: linear-gradient(120deg, #211a13, #151313);
+    border-left: 3px solid var(--gold);
+}
+
+.story-highlight p {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.story-highlight strong {
+    color: var(--gold);
+}
+
+.story-note {
+    margin: 25px 0;
+    padding: 20px 24px;
+    background: rgba(165, 34, 34, 0.09);
+    border: 1px solid rgba(165, 34, 34, 0.35);
+    border-radius: 4px;
+}
+
+.story-note p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.story-note strong {
+    color: #e18a82;
+}
+
+.chapter-end {
+    padding: 45px 25px;
+    text-align: center;
+    background: #12100e;
+    border: 1px solid var(--border);
+}
+
+.chapter-end h2 {
+    color: var(--gold);
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 15px;
+}
+
+.chapter-end p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.chapter-page-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.chapter-page-buttons a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    transition: 0.3s;
+}
+
+.chapter-page-buttons a:hover {
+    background: var(--gold);
+    color: #090909;
+}
+
+.chapter-footer {
+    padding: 25px;
+    text-align: center;
+    background: #050505;
+    color: #77716a;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 650px) {
+    .chapter-hero {
+        min-height: 340px;
+        padding: 70px 6%;
+    }
+
+    .chapter-body {
+        padding: 55px 6%;
+    }
+
+    .chapter-page-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chapter-page-buttons a {
+        text-align: center;
+    }
+}
+
+
+
+/* ==================================
+   INTERACTIVE CHARACTER PROFILES
+================================== */
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.character-card {
+    background: rgba(214, 173, 96, 0.06);
+    border: 1px solid rgba(214, 173, 96, 0.35);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.character-card:hover {
+    background: rgba(214, 173, 96, 0.12);
+    border-color: #d6ad60;
+}
+
+.character-card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+}
+
+.character-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.character-name {
+    color: #d6ad60;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.character-alias {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    color: #d6ad60;
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.character-card[open] .card-arrow {
+    transform: rotate(45deg);
+}
+
+.character-details {
+    padding: 0 22px 22px;
+    color: inherit;
+    line-height: 1.8;
+    animation: characterReveal 0.3s ease;
+}
+
+.character-details ul {
+    padding-left: 20px;
+}
+
+.character-details li {
+    margin-bottom: 8px;
+}
+
+.character-details strong {
+    color: #d6ad60;
+}
+
+@keyframes characterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card summary {
+        padding: 18px;
+    }
+
+    .character-details {
+        padding: 0 18px 18px;
+    }
+}
+
+
+
+/* ==================================
+   INTERACTIVE MULTIVERSE MAP
+================================== */
+
+.multiverse-map {
+    margin: 40px 0;
+    padding: 30px;
+    border: 1px solid rgba(160, 130, 220, 0.35);
+    border-radius: 16px;
+    background: rgba(90, 65, 130, 0.07);
+}
+
+.multiverse-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.multiverse-heading h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.multiverse-heading p {
+    line-height: 1.7;
+}
+
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.universe-card {
+    border: 1px solid rgba(180, 160, 220, 0.4);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(20, 20, 35, 0.7);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.universe-card:hover {
+    transform: translateY(-5px);
+}
+
+.universe-card summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 24px 18px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+}
+
+.universe-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.universe-number {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #c4a5ff;
+    font-weight: bold;
+}
+
+.universe-title {
+    font-size: 21px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.universe-description {
+    font-size: 13px;
+    color: #c2c2d0;
+}
+
+.universe-open {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    color: #d6ad60;
+}
+
+.earth-616 {
+    border-top: 4px solid #548fd0;
+}
+
+.earth-828 {
+    border-top: 4px solid #d6ad60;
+}
+
+.earth-10005 {
+    border-top: 4px solid #a77bd3;
+}
+
+.earth-616 .universe-number {
+    color: #79baff;
+}
+
+.earth-828 .universe-number {
+    color: #e4c17b;
+}
+
+.earth-10005 .universe-number {
+    color: #c49ae8;
+}
+
+.universe-details {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    animation: characterReveal 0.3s ease;
+}
+
+.universe-details h4 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #d6ad60;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.universe-details p,
+.universe-details li {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.universe-details ul {
+    padding-left: 20px;
+}
+
+.universe-details li {
+    margin-bottom: 6px;
+}
+
+.universe-connection {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 9px;
+    background: rgba(214, 173, 96, 0.09);
+    border-left: 3px solid #d6ad60;
+}
+
+.universe-connection strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #d6ad60;
+}
+
+.universe-connection p {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.multiverse-warning {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid rgba(180, 130, 220, 0.35);
+    border-radius: 10px;
+    background: rgba(120, 70, 150, 0.1);
+}
+
+.warning-symbol {
+    font-size: 25px;
+    color: #c49ae8;
+}
+
+.multiverse-warning strong {
+    color: #c49ae8;
+    letter-spacing: 1px;
+}
+
+.multiverse-warning p {
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 800px) {
+    .universe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .universe-card summary {
+        min-height: 140px;
+    }
+
+    .multiverse-map {
+        padding: 18px;
+    }
+}
+
+/* CINEMATIC STORY SECTION POLISH */
+
+.story-section {
+    padding-bottom: 35px;
+    border-bottom: 1px solid rgba(214, 173, 96, 0.12);
+}
+
+.story-section:last-of-type {
+    border-bottom: none;
+}
+
+.story-section h2 {
+    letter-spacing: 0.5px;
+}
+
+.story-section > p {
+    max-width: 850px;
+    line-height: 1.9;
+}
+
+/* CINEMATIC TYPOGRAPHY */
+
+.hero h1,
+.chapter-hero h1,
+.section-heading h2,
+.about-section h2,
+.story-section h2,
+.chapter-end h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+}
+
+.chapter-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+}
+
+.chapter-kicker,
+.eyebrow {
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* INTERACTIVE ELEMENT POLISH */
+
+.character-card {
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.character-card summary {
+    transition: padding 0.3s ease;
+}
+
+.character-card summary:hover {
+    padding-left: 28px;
+}
+
+.character-card[open] {
+    border-color: var(--gold);
+    box-shadow: 0 8px 25px rgba(214, 173, 96, 0.08);
+}
+
+.universe-card {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.universe-card[open] {
+    border-color: var(--purple);
+    box-shadow: 0 8px 30px rgba(167, 123, 211, 0.12);
+}
+
+.presenter-notes details {
+    transition: border-color 0.3s ease;
+}
+
+.presenter-notes details:hover {
+    border-color: var(--gold);
+}
+
+/* STORY HIGHLIGHT — LIGHT THEME */
+
+body.light-theme .story-highlight {
+    background: #f0e4cc;
+    border-left-color: #a8792e;
+}
+
+body.light-theme .story-highlight p {
+    color: #29231b;
+}
+
+body.light-theme .story-highlight strong {
+    color: #93651e;
+}
+
+
+/* DOCTOR DOOM CHARACTER GALLERY */
+
+.character-gallery {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto;
+}
+
+.character-image-card {
+    width: 280px;
+    background: #151515;
+    border: 1px solid rgba(214, 173, 96, 0.4);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-image-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(214, 173, 96, 0.15);
+}
+
+.character-image-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.character-image-info {
+    padding: 18px;
+}
+
+.character-image-info h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.character-image-info p {
+    color: #ddd;
+    margin-bottom: 8px;
+}
+
+.character-image-info span {
+    color: #999;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .character-image-card {
+        width: 85%;
+        max-width: 280px;
+    }
+
+    .character-image-card img {
+        height: 300px;
+    }
+}
+
+/* YOUNG AVENGERS CHARACTER IMAGES */
+
+.character-card summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.character-card summary img {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    border: 1px solid rgba(214, 173, 96, 0.4);
+    flex-shrink: 0;
+}
+
+.character-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    display: block;
+}
+
+.character-alias {
+    font-size: 13px;
+    color: #aaa;
+    display: block;
+    margin-top: 5px;
+}
+
+.card-arrow {
+    margin-left: auto;
+    font-size: 22px;
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .character-card summary {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .character-card summary img {
+        width: 70px;
+        height: 85px;
+    }
+
+    .character-name {
+        font-size: 14px;
+    }
+}
