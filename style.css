@@ -1147,9 +1147,19 @@ body.light-theme .chapter-hero h1 span {
     letter-spacing: 0.5px;
 }
 
-.story-section > p {
-    max-width: 850px;
-    line-height: 1.9;
+
+.story-section > p,
+.story-content > p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.story-content > ul.story-list {
+    margin-top: 10px;
+}
+
+.story-content > h3 {
+    margin-top: 25px;
 }
 
 /* CINEMATIC TYPOGRAPHY */
@@ -1349,5 +1359,69 @@ body.light-theme .story-highlight strong {
 
     .character-name {
         font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   STORY SECTION WITH SIDE IMAGE
+========================================= */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.story-content {
+    min-width: 0;
+}
+
+.story-image {
+    width: 70%;
+    height: 350px;
+    object-fit: cover;
+    border: 2px solid rgba(214, 173, 96, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.story-image:hover {
+    transform: scale(1.02);
+}
+
+/* REVERSE IMAGE AND TEXT */
+
+.story-layout.reverse {
+    grid-template-columns: 0.8fr 1.2fr;
+}
+
+.story-layout.reverse .story-image {
+    order: -1;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .story-layout,
+    .story-layout.reverse {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .story-layout.reverse .story-image {
+        order: 0;
+    }
+
+    .story-image {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+        object-fit: contain;
     }
 }
